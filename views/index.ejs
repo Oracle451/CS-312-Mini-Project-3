@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Blog</title>
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+</head>
+<body>
+  <h1 class="page-title">Mini Blog</h1>
+
+  <form action="/add" method="POST" class="new-post-form">
+    <h2>Create Post</h2>
+    <input type="text" name="author" placeholder="Your name" required>
+    <input type="text" name="title" placeholder="Title" required>
+    <textarea name="content" placeholder="Write your post..." required></textarea>
+    <button type="submit">Add Post</button>
+  </form>
+
+  <h2>All Posts</h2>
+  <ul>
+    <% posts.forEach((post, index) => { %>
+      <li>
+        <h3><%= post.title %></h3>
+        <p><%= post.content %></p>
+        <p><em>By <%= post.author %> on <%= post.time %></em></p>
+        <div class="post-actions">
+        <form action="/edit/<%= index %>" method="GET">
+            <button type="submit" class="btn-edit">Edit</button>
+        </form>
+        <form action="/delete/<%= index %>" method="POST">
+            <button type="submit" class="btn-delete">Delete</button>
+        </form>
+        </div>
+
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
